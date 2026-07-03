@@ -18,6 +18,11 @@ const nextConfig = {
         hostname: "ntapi.novotrend.co",
         pathname: "/documents/**",
       },
+      {
+        protocol: "https",
+        hostname: "testapi.novotrend.co",
+        pathname: "/**",
+      },
     ],
   },
 };
