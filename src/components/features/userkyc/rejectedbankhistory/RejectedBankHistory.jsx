@@ -23,7 +23,7 @@ const tableHeaders = [
   { label: "Remark", key: "remark", sortable: false },
 ];
 
-const normalizeImageSrc = src => {
+const normalizeImageSrc = (src) => {
   if (!src || typeof src !== "string") {
     return null;
   }
@@ -31,7 +31,9 @@ const normalizeImageSrc = src => {
   const trimmedSrc = src.trim();
   const embeddedHttpsIndex = trimmedSrc.indexOf("https://", "https://".length);
   const embeddedHttpIndex = trimmedSrc.indexOf("http://", "http://".length);
-  const embeddedIndexes = [embeddedHttpsIndex, embeddedHttpIndex].filter(index => index > 0);
+  const embeddedIndexes = [embeddedHttpsIndex, embeddedHttpIndex].filter(
+    (index) => index > 0,
+  );
 
   if (embeddedIndexes.length > 0) {
     return trimmedSrc.slice(Math.min(...embeddedIndexes));
@@ -45,6 +47,12 @@ export default function RejectedBankHistory() {
   const [debouncedSearch] = useDebounce(search, 500);
   const [limit, setLimit] = useState(10);
   const [offset, setOffset] = useState(0);
+
+  const handleSearchChange = (value) => {
+    setSearch(value);
+    setOffset(0);
+  };
+
   const { data, isLoading, isError } = useBankRejectedHistoryListQuery({
     limit,
     offset,
@@ -58,7 +66,7 @@ export default function RejectedBankHistory() {
       description="Manage and review all rejected bank KYC requests"
       actions={
         <>
-          <TableSearch value={search} onChange={setSearch} />
+          <TableSearch value={search} onChange={handleSearchChange} />
           <ExportDropdown />
         </>
       }
@@ -84,7 +92,10 @@ export default function RejectedBankHistory() {
           </TableRow>
         ) : isError ? (
           <TableRow>
-            <TableCell colSpan={tableHeaders.length} className="py-10 text-center text-red-500">
+            <TableCell
+              colSpan={tableHeaders.length}
+              className="py-10 text-center text-red-500"
+            >
               Failed to load rejected bank history
             </TableCell>
           </TableRow>
@@ -109,7 +120,9 @@ export default function RejectedBankHistory() {
                 <TableCell className="px-6 py-5">
                   <div className="flex items-center gap-3">
                     <div>
-                      <p className="text-sm font-semibold text-foreground">{item.name || "N/A"}</p>
+                      <p className="text-sm font-semibold text-foreground">
+                        {item.name || "N/A"}
+                      </p>
                     </div>
                   </div>
                 </TableCell>
@@ -141,14 +154,16 @@ export default function RejectedBankHistory() {
 
                 <TableCell className="px-6 py-5">
                   <div className="min-w-[200px] rounded-2xl border border-border bg-muted/30 p-4">
-                    {(item.bank_info || "").split(/\s*\|\s*/).map((part, partIndex) => (
-                      <p
-                        key={`${part || "bank-info"}-${partIndex}`}
-                        className="text-sm font-medium text-foreground break-words"
-                      >
-                        {part}
-                      </p>
-                    ))}
+                    {(item.bank_info || "")
+                      .split(/\s*\|\s*/)
+                      .map((part, partIndex) => (
+                        <p
+                          key={`${part || "bank-info"}-${partIndex}`}
+                          className="text-sm font-medium text-foreground break-words"
+                        >
+                          {part}
+                        </p>
+                      ))}
                   </div>
                 </TableCell>
 
@@ -165,7 +180,11 @@ export default function RejectedBankHistory() {
                 <TableCell className="px-6 py-5">
                   <div>
                     <p className="text-sm font-medium leading-6 text-red-500">
-                      <TruncatedCell text={item.remark} maxLength={50} className="!text-red-500" />
+                      <TruncatedCell
+                        text={item.remark}
+                        maxLength={50}
+                        className="!text-red-500"
+                      />
                     </p>
                   </div>
                 </TableCell>
